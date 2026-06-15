@@ -1,0 +1,9 @@
+.env
+target/
+*.class
+.idea/
+.vscode/
+*.log
+bin/
+node_modules/
+**/node_modules/

@@ -1,0 +1,44 @@
+server:
+  port: 8082
+
+fsp:
+  id: caixa
+  currency: CVE
+
+spring:
+  application:
+    name: caixa
+  datasource:
+    url: jdbc:postgresql://postgres:5432/caixacore
+    driverClassName: org.postgresql.Driver
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+logging:
+  level:
+    com.caixa.api: DEBUG
+    org.springframework.web: INFO
+
+sdk:
+  outbound:
+    url: http://63.250.58.252:5001
+
+tp:
+  api:
+    url: http://34.53.208.240:4021
+
+fee:
+  percentage: 1.0   # taxa em percentagem do montante (ex: 1.0 = 1%)
+  currency: CVE
+
+fx:
+  rates:
+    EUR: 110.20
+    USD: 101.50
+    GBP: 128.40
+    BRL: 19.80
